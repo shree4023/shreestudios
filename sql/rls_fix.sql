@@ -1,0 +1,15 @@
+-- SECURITY HOLD — DO NOT RUN AS A GENERIC RLS FIX.
+--
+-- The previous version granted unrestricted CRUD to every authenticated user
+-- with USING (true) / WITH CHECK (true). That is NOT an admin-only policy.
+--
+-- This project package does not define a trusted admin-role claim or protected
+-- role mapping table. Applying a guessed auth.jwt() condition could lock out
+-- the studio owner, while retaining USING (true) exposes business data to any
+-- authenticated account.
+--
+-- Therefore this file intentionally performs no database changes.
+-- Before enabling admin CRUD, establish a trusted admin identity in Supabase,
+-- then create table-specific least-privilege policies and test owner/staff/
+-- anonymous/expired-session access in the LIVE project.
+-- See docs/SECURITY_REVIEW_REQUIRED.md.

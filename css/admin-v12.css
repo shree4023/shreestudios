@@ -1,0 +1,693 @@
+/* V12 responsive and workspace tools — intentionally scoped to avoid changing legacy desktop styling. */
+.workspace-loading {
+  min-height: 260px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 48px
+}
+
+.workspace-loading h3 {
+  margin: 12px 0 4px
+}
+
+.workspace-loading p {
+  margin: 0;
+  color: var(--muted, #718096)
+}
+
+.loading-spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid rgba(212, 178, 91, .25);
+  border-top-color: #d8b25b;
+  border-radius: 50%;
+  animation: ssSpin .8s linear infinite
+}
+
+@keyframes ssSpin {
+  to {
+    transform: rotate(360deg)
+  }
+}
+
+.workspace-tool-head {
+  margin-bottom: 18px
+}
+
+.workspace-tool-head h2 {
+  margin: 4px 0
+}
+
+.workspace-tool-head p {
+  margin: 0;
+  color: var(--muted, #718096)
+}
+
+.global-search-wrap {
+  display: grid;
+  gap: 12px
+}
+
+.global-search-wrap input {
+  width: 100%;
+  font-size: 16px;
+  padding: 14px 16px;
+  border: 1px solid rgba(20, 30, 50, .15);
+  border-radius: 12px
+}
+
+.global-search-results {
+  max-height: 480px;
+  overflow: auto;
+  border: 1px solid rgba(20, 30, 50, .08);
+  border-radius: 14px
+}
+
+.global-search-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 24px;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 15px;
+  text-align: left;
+  background: #fff;
+  border: 0;
+  border-bottom: 1px solid rgba(20, 30, 50, .06);
+  cursor: pointer
+}
+
+.global-search-row:hover {
+  background: #faf7ef
+}
+
+.global-search-row span:nth-child(2) {
+  display: grid;
+  gap: 3px
+}
+
+.global-search-row small,
+.notification-panel small,
+.activity-row small,
+.timeline-row small {
+  display: block;
+  color: #7a8494
+}
+
+.search-type {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  color: #9a7a32
+}
+
+.search-empty {
+  padding: 28px;
+  text-align: center;
+  color: #7a8494
+}
+
+.notification-panel {
+  position: fixed;
+  right: 22px;
+  top: 78px;
+  width: min(390px, calc(100vw - 28px));
+  background: #fff;
+  border: 1px solid rgba(20, 30, 50, .1);
+  border-radius: 16px;
+  box-shadow: 0 18px 50px rgba(8, 18, 40, .18);
+  z-index: 9998;
+  overflow: hidden
+}
+
+.notification-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 16px;
+  border-bottom: 1px solid #eee
+}
+
+.notification-head div {
+  display: grid;
+  gap: 2px
+}
+
+.notification-head span {
+  min-width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #111c32;
+  color: #fff;
+  font-size: 12px
+}
+
+.notification-panel>button {
+  display: grid;
+  grid-template-columns: 10px 1fr;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 16px;
+  border: 0;
+  border-bottom: 1px solid #f0f1f4;
+  background: #fff;
+  text-align: left;
+  cursor: pointer
+}
+
+.notification-panel>button:hover {
+  background: #faf7ef
+}
+
+.notify-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d8b25b;
+  margin-top: 5px
+}
+
+.notification-empty {
+  padding: 24px;
+  text-align: center;
+  color: #7a8494
+}
+
+.activity-log-body {
+  max-height: 540px;
+  overflow: auto
+}
+
+.activity-row {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee
+}
+
+.activity-row>div {
+  display: grid;
+  gap: 3px
+}
+
+.activity-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #f4ecd8;
+  color: #8c6b24;
+  font-weight: 800
+}
+
+.activity-row time {
+  font-size: 11px;
+  color: #8992a0
+}
+
+.client360-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: flex-start
+}
+
+.client360-head h2 {
+  margin: 4px 0
+}
+
+.client360-head p {
+  margin: 0;
+  color: #718096
+}
+
+.client360-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 18px 0
+}
+
+.client360-kpis>div {
+  padding: 15px;
+  border: 1px solid #ece8df;
+  border-radius: 12px;
+  background: #fcfbf8
+}
+
+.client360-kpis small {
+  display: block;
+  color: #718096
+}
+
+.client360-kpis b {
+  display: block;
+  margin-top: 5px;
+  font-size: 18px
+}
+
+.client360-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px
+}
+
+.client360-grid section {
+  border: 1px solid #ece8df;
+  border-radius: 14px;
+  padding: 16px
+}
+
+.client360-grid h3 {
+  margin: 0 0 10px
+}
+
+.timeline-row,
+.history-row {
+  display: grid;
+  grid-template-columns: 10px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f1f4
+}
+
+.timeline-row>div {
+  display: grid;
+  gap: 2px
+}
+
+.timeline-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d8b25b
+}
+
+.timeline-dot.receipt {
+  background: #2f855a
+}
+
+.history-row {
+  grid-template-columns: 90px 1fr auto
+}
+
+.history-row small {
+  grid-column: 2;
+  color: #7a8494
+}
+
+.client360-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px solid #eee;
+  color: #64748b;
+  font-size: 13px
+}
+
+@media(max-width:900px) {
+  .client360-kpis {
+    grid-template-columns: repeat(2, 1fr)
+  }
+
+  .client360-grid {
+    grid-template-columns: 1fr
+  }
+
+  .notification-panel {
+    top: 64px;
+    right: 14px
+  }
+
+  .main .content {
+    padding-left: 14px !important;
+    padding-right: 14px !important
+  }
+
+  .page-head-actions {
+    flex-wrap: wrap
+  }
+
+  .form-grid,
+  .form-grid.three,
+  .form-grid.four {
+    grid-template-columns: 1fr !important
+  }
+
+  .event-details-row {
+    grid-template-columns: 1fr !important
+  }
+
+  .table-wrap {
+    overflow-x: auto
+  }
+
+  .table {
+    min-width: 720px
+  }
+
+  .topbar-actions {
+    gap: 7px
+  }
+
+  .topbar-date {
+    display: none
+  }
+
+  .admin-identity {
+    display: none
+  }
+}
+
+@media(max-width:600px) {
+  .client360-head {
+    display: grid
+  }
+
+  .client360-kpis {
+    grid-template-columns: 1fr 1fr
+  }
+
+  .client360-footer {
+    display: grid
+  }
+
+  .global-search-row {
+    grid-template-columns: 78px 1fr 18px
+  }
+
+  .modal-box {
+    width: calc(100vw - 18px) !important;
+    max-width: none !important;
+    margin: 9px
+  }
+
+  .invoice-actions,
+  .quick-create-actions,
+  .toolbar {
+    flex-wrap: wrap
+  }
+
+  .invoice-actions .btn,
+  .quick-create-actions .btn {
+    flex: 1;
+    min-width: 130px
+  }
+
+  .topbar-welcome small,
+  .topbar-page {
+    display: none
+  }
+
+  .topbar-welcome strong {
+    font-size: 13px
+  }
+
+  .open-website-btn {
+    padding: 8px 10px !important
+  }
+
+  .topbar-icon {
+    width: 36px !important;
+    height: 36px !important
+  }
+}
+
+@media(max-width:390px) {
+  .client360-kpis {
+    grid-template-columns: 1fr
+  }
+
+  .topbar-actions .open-website-btn span,
+  .topbar-actions .open-website-btn b {
+    display: none
+  }
+}
+
+
+
+/* Invoice action buttons: clear, consistent spacing */
+.table td.table-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  min-width: 190px
+}
+
+.table td.table-actions .viewbtn,
+.table td.table-actions .editbtn,
+.table td.table-actions .delbtn {
+  margin: 0 !important
+}
+
+@media(max-width:640px) {
+  .table td.table-actions {
+    gap: 7px;
+    min-width: 160px
+  }
+}
+
+
+/* Searchable master pickers */
+.item-select-wrap .ii-item-name,
+.quotation-item-row .q-item-name,
+.invoice-form-shell .invoice-party-name,
+.invoice-form-shell .invoice-event-name,
+#receiptPartyName,
+#placementName {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line, #d8dce5);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--text, #202638);
+ 
+  transition: border-color .18s ease, box-shadow .18s ease;
+      font-family: 'Inter';
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.item-select-wrap .ii-item-name:focus,
+.quotation-item-row .q-item-name:focus,
+.invoice-form-shell .invoice-party-name:focus,
+.invoice-form-shell .invoice-event-name:focus,
+#receiptPartyName:focus,
+#placementName:focus {
+  outline: 0;
+  border-color: #c59b43;
+  box-shadow: 0 0 0 3px rgba(197, 155, 67, .14)
+}
+
+.quotation-item-row .q-item-name {
+  grid-column: 1;
+  min-width: 0
+}
+
+/* Multiple event rows in New / Edit Invoice */
+.invoice-event-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 8px
+}
+
+.invoice-event-table-head,
+.invoice-event-row {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr 2fr 34px;
+  gap: 9px;
+  align-items: center;
+  min-width: 760px
+}
+
+.invoice-event-table-head {
+  padding: 0 4px 9px;
+  color: var(--muted, #758096);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  text-align: center;
+}
+
+.invoice-event-row {
+  padding: 3px;
+  /* background: rgba(255, 255, 255, .025);
+  border: 1px solid var(--line, rgba(255, 255, 255, .1)); */
+  border-radius: 6px;
+
+}
+  .invoice-event-row input {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 0 8px;
+    background: #fff;
+    font-family: 'Inter';
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .invoice-event-row .remove-event-row {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: grid;
+    place-items: center
+  }
+
+  .invoice-event-table-wrap>#addInvoiceEvent {
+    margin-top: 5px
+  }
+
+  .invoice-event-pdf-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 10px
+  }
+
+  .invoice-event-pdf-table th,
+  .invoice-event-pdf-table td {
+    border: 1px solid #d8dee8;
+    padding: 7px 6px;
+    text-align: left;
+    vertical-align: top
+  }
+
+  .invoice-event-pdf-table th {
+    background: #eef2f7;
+    color: #17243b;
+    font-weight: 800
+  }
+
+  @media(max-width:760px) {
+
+    .invoice-event-table-head,
+    .invoice-event-row {
+      min-width: 700px
+    }
+  }
+
+
+  /* New Invoice — polished Event Details editor */
+  #invoiceForm .invoice-event-section {
+    padding: 18px;
+    border: 1px solid rgba(196, 154, 82, .25);
+    /*   border-radius: 15px;
+  background: linear-gradient(145deg, rgba(196, 154, 82, .055), rgba(255, 255, 255, .018)) */
+  }
+
+  #invoiceForm .invoice-event-section .invoice-section-head {
+    margin-bottom: 14px
+  }
+
+  #invoiceForm .invoice-event-table-wrap {
+    padding: 1px;
+ /*  padding: 14px;
+  border: 1px solid var(--line, rgba(255, 255, 255, .12));
+  border-radius: 12px;
+ background: rgba(8, 18, 34, .22)   */
+}
+ 
+  #invoiceForm .invoice-event-row {
+    background: rgba(255, 255, 255, .045);
+    border-color: rgba(196, 154, 82, .2);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .08)
+  }
+
+  #invoiceForm .invoice-event-row:focus-within {
+    border-color: rgba(196, 154, 82, .7);
+    box-shadow: 0 0 0 3px rgba(196, 154, 82, .1)
+  }
+
+  #invoiceForm .invoice-event-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 10px
+  }
+
+  #invoiceForm .invoice-event-actions .btn {
+    min-height: 38px
+  }
+
+  #invoiceForm .notes-single-line textarea {
+    width: 100%;
+    min-height: 76px;
+    resize: vertical
+  }
+ 
+
+/* SHREE STUDIO — unified delete confirmation dialog */
+.delete-confirm-overlay{position:fixed;inset:0;z-index:100500;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,10,16,.72);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:deleteConfirmFade .16s ease-out}
+.delete-confirm-dialog{width:min(100%,430px);background:#171719;color:#f7f7f8;border:1px solid rgba(255,255,255,.09);border-radius:19px;padding:27px 25px 22px;box-shadow:0 24px 80px rgba(0,0,0,.42);text-align:center;outline:none;animation:deleteConfirmRise .18s ease-out}
+.delete-confirm-icon{width:48px;height:48px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:rgba(197,35,59,.15);border:1px solid rgba(239,68,88,.28);color:#ff6679;font-size:25px;font-weight:800}
+.delete-confirm-icon span{line-height:1}
+.delete-confirm-dialog h2{margin:0 0 9px;color:#fff;font-size:20px;line-height:1.3;font-weight:750;letter-spacing:-.02em}
+.delete-confirm-dialog p{margin:0 auto 22px;max-width:350px;color:#aaaab1;font-size:14px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.delete-confirm-actions{display:flex;gap:10px}
+.delete-confirm-actions button{flex:1;min-height:44px;border:0;border-radius:10px;padding:11px 16px;font:700 14px/1.2 inherit;cursor:pointer;transition:transform .15s ease,filter .15s ease,background .15s ease}
+.delete-confirm-actions button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.delete-confirm-actions button:focus-visible{outline:3px solid rgba(255,255,255,.7);outline-offset:2px}
+.delete-confirm-cancel{background:#343438;color:#f4f4f5}
+.delete-confirm-yes{background:#c5233b;color:#fff}
+body.delete-confirm-open{overflow:hidden}
+@keyframes deleteConfirmFade{from{opacity:0}to{opacity:1}}
+@keyframes deleteConfirmRise{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:480px){.delete-confirm-dialog{padding:23px 18px 18px;border-radius:16px}.delete-confirm-dialog h2{font-size:18px}.delete-confirm-dialog p{font-size:13px}.delete-confirm-actions button{min-height:42px;padding:10px 8px}}
+@media(prefers-reduced-motion:reduce){.delete-confirm-overlay,.delete-confirm-dialog{animation:none}.delete-confirm-actions button{transition:none}}
+
+/* V14 Navy + Champagne workspace polish. Scoped additions preserve existing module layouts. */
+:root {
+  --ss-navy-950: #071a32;
+  --ss-navy-900: #0b2342;
+  --ss-navy-800: #12345a;
+  --ss-champagne: #d7b56d;
+  --ss-champagne-soft: #f5ecd8;
+  --ss-focus: rgba(215,181,109,.34);
+}
+.topbar-icon:focus-visible,
+.topbar button:focus-visible,
+.sidebar button:focus-visible,
+.content button:focus-visible,
+.content input:focus-visible,
+.content select:focus-visible,
+.content textarea:focus-visible {
+  outline: 3px solid var(--ss-focus);
+  outline-offset: 2px;
+}
+.topbar-icon.notification-trigger { position: relative; }
+.notification-trigger .notification-count {
+  position: absolute; top: 7px; right: 7px; width: 7px; height: 7px;
+  border-radius: 50%; background: var(--ss-champagne); box-shadow: 0 0 0 2px var(--ss-navy-950);
+}
+.notification-trigger .notification-count:empty { display: none; }
+.notification-panel {
+  border: 1px solid rgba(215,181,109,.28);
+  box-shadow: 0 18px 55px rgba(4,18,37,.22);
+}
+.content .card, .content .dash-panel {
+  transition: box-shadow .18s ease, border-color .18s ease;
+}
+.content .card:hover, .content .dash-panel:hover {
+  border-color: rgba(215,181,109,.25);
+}
+@media (max-width: 720px) {
+  .notification-panel { position: fixed; top: 66px; left: 12px; right: 12px; width: auto; max-height: min(70vh,560px); overflow: auto; }
+}

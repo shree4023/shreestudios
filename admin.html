@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-GB">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shree Studio — Admin Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css?v=20261229-audit1">
+  <link rel="stylesheet" href="css/shoot-management.css">
+  <link rel="stylesheet" href="css/admin-v12.css?v=20261229-audit1">
+</head>
+
+<body>
+  <div id="authGate" class="auth-gate">
+    <section class="auth-visual">
+      <div class="visual-brand"><span class="brand-dot"></span> SHREE STUDIO · ADMIN PORTAL</div>
+      <div class="visual-center">
+        <div class="visual-logo"><img src="asset/logo.png" alt="Shree Studio logo"></div>
+        <h1>SHREE <em>STUDIO</em></h1>
+        <p class="visual-tagline">CAPTURING MOMENTS, CREATING MEMORIES</p>
+        <div class="gold-divider"><span>✧</span></div>
+        <div class="visual-points">
+          <div><i>◎</i><span><strong>Professional Photography</strong><small>Every shot tells a beautiful story</small></span></div>
+          <div><i>◇</i><span><strong>Premium Quality</strong><small>High-end equipment, perfect results</small></span></div>
+          <div><i>♧</i><span><strong>Client Satisfaction</strong><small>Your happiness is our priority</small></span></div>
+          <div><i>♙</i><span><strong>Secure &amp; Reliable</strong><small>Your data is safe with us</small></span></div>
+        </div>
+      </div>
+      <div class="visual-footer">© 2026 <b>SHREE STUDIO.</b> All rights reserved.</div>
+      <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-emblem"><span>♙</span></div>
+        <div class="auth-heading" id="loginHeading"><h2>Welcome <em>Back</em></h2><p>Sign in to access your admin dashboard</p></div>
+        <div class="auth-heading hidden" id="forgotHeading"><h2>Forgot <em>Password?</em></h2><p>We'll email you a secure password reset link</p></div>
+        <div class="auth-heading hidden" id="resetHeading"><h2>Create <em>New Password</em></h2><p>Choose a strong password for your account</p></div>
+
+        <form id="loginForm" class="auth-form">
+          <label for="loginEmail">Email Address</label>
+          <div class="input-wrap"><span>✉</span><input id="loginEmail" type="email" autocomplete="username" required placeholder="admin@shreestudio.com"></div>
+          <label for="loginPassword">Password</label>
+          <div class="input-wrap"><span>♙</span><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Enter your password">
+            <button type="button" id="togglePassword" class="eye-btn" aria-label="Show password" title="Show password"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.8"/></svg></button></div>
+          <div class="caps" id="capsHint"></div>
+          <div class="login-options"><label class="remember"><input type="checkbox" id="rememberEmail" checked> <span>Remember Me</span></label><button type="button" id="forgotPassword">Forgot Password?</button></div>
+          <button class="btn gold full login-submit" type="submit"><span>LOGIN TO DASHBOARD</span><b>→</b></button>
+          <div id="loginError" class="error-text" role="alert"></div>
+        </form>
+
+        <form id="forgotForm" class="auth-form hidden">
+          <label for="resetEmail">Email Address</label>
+          <div class="input-wrap"><span>✉</span><input id="resetEmail" type="email" autocomplete="email" required placeholder="Enter your registered email"></div>
+          <button class="btn gold full login-submit" type="submit"><span>SEND RESET LINK</span><b>→</b></button>
+          <button class="auth-back" type="button" id="backToLogin">← Back to Login</button>
+          <div id="forgotMessage" class="auth-message" role="status"></div>
+        </form>
+
+        <form id="resetForm" class="auth-form hidden">
+          <label for="newPassword">New Password</label>
+          <div class="input-wrap"><span>♙</span><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required placeholder="At least 8 characters"><button type="button" class="eye-btn" data-toggle="newPassword" aria-label="Show password"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.8"/></svg></button></div>
+          <label for="confirmPassword">Confirm Password</label>
+          <div class="input-wrap"><span>♙</span><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required placeholder="Confirm your new password"><button type="button" class="eye-btn" data-toggle="confirmPassword" aria-label="Show password"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.8"/></svg></button></div>
+          <button class="btn gold full login-submit" type="submit"><span>UPDATE PASSWORD</span><b>✓</b></button>
+          <div id="resetMessage" class="auth-message" role="status"></div>
+        </form>
+        <div class="auth-security"><span>♙</span><div><b>Secure &amp; encrypted access</b><small>Protected by Supabase Authentication</small></div></div>
+      </div>
+      <footer class="auth-footer"><span>SHREE STUDIO ADMIN</span><span id="loginConnection">SECURE CONNECTION</span></footer>
+    </section>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <img src="asset/logo.png" alt="Shree Studio">
+        <div class="brand-copy"><b>SHREE STUDIO</b><small>Studio Management</small></div>
+        <button class="sidebar-collapse" id="sidebarToggle" type="button" aria-label="Collapse menu">‹</button>
+      </div>
+
+      <nav class="side-nav" aria-label="Main navigation">
+        <div class="nav-section-title">DASHBOARD</div>
+        <button class="nav main-nav-item active" data-page="dashboard">
+          <span class="nav-icon">📊</span><span class="nav-text">Dashboard</span>
+        </button>
+
+        <button class="nav main-nav-item" data-page="studio_billing"><span class="nav-icon">💵</span><span
+            class="nav-text">Studio Bill-Book</span><span class="nav-badge">NEW</span>
+        </button>
+
+        <button type="button" class="nav main-nav-item" data-page="invoices">
+          <span class="nav-icon">📑</span><span class="nav-text">Invoice</span><span class="nav-badge">BILLING</span>
+        </button>
+
+        <button class="nav main-nav-item" data-page="quotations">
+          <span class="nav-icon">📋</span><span class="nav-text">Quotation</span><span class="nav-badge">BILLING</span>
+        </button>
+        <button class="nav main-nav-item" data-page="receipts"><span class="nav-icon">💵</span><span
+            class="nav-text">Receive Amount</span> </button>
+        <button class="nav main-nav-item" data-page="expenses"><span class="nav-icon">💰</span><span
+            class="nav-text">Expenses Tracker</span> </button>
+        <button class="nav main-nav-item" data-page="daily_collection"><span class="nav-icon">₹</span><span class="nav-text">Daily Collection</span> </button>
+
+        <div class="nav-section-title">OPERATIONS</div>
+        <button class="nav main-nav-item" data-page="shoot_management"><span class="nav-icon">📸</span><span class="nav-text">Shoot Management</span> </button>
+        <button class="nav main-nav-item" data-page="calendar">
+          <span class="nav-icon">📅</span><span class="nav-text">Studio Calendar</span>
+        </button>
+        <button class="nav main-nav-item" data-page="reports">
+          <span class="nav-icon">📈</span><span class="nav-text">Reports</span><span class="nav-badge">INSIGHTS</span>
+        </button>
+
+
+
+
+
+
+        <div class="nav-section-title">MASTERS</div>
+        <button class="nav parent" data-toggle="billing" aria-expanded="false">
+          <span class="nav-icon">🛒</span><span class="nav-text">Masters</span><span class="chevron">⌄</span>
+        </button>
+        <div id="billing" class="submenu">
+          <button class="sub" data-page="parties"><span>Client Master</span></button>
+          <button class="sub" data-page="items"><span>Item Master</span></button>
+          <button class="sub" data-page="banks"><span>Bank Master</span></button>
+          <button class="sub" data-page="qr"><span>QR Code Master</span></button>
+          <button class="sub" data-page="events"><span>Event Master</span></button>
+          <button class="sub" data-page="photo_services"><span>Service Master</span></button>
+        </div>
+
+        <div class="nav-section-title">WEBSITE</div>
+        <button class="nav main-nav-item" data-page="enquiries">
+          <span class="nav-icon">🗣️</span><span class="nav-text">Enquiries</span><span class="nav-badge live">LIVE</span>
+        </button>
+        <button class="nav main-nav-item" data-page="reviews"><span class="nav-icon">🌟</span><span
+            class="nav-text">Client Reviews</span></button>
+        <button class="nav main-nav-item" data-page="availability"><span class="nav-icon">⏳</span><span
+            class="nav-text">Book Availability</span></button>
+        <button class="nav parent" data-toggle="website" aria-expanded="false">
+          <span class="nav-icon">🌐</span><span class="nav-text">Website CMS</span><span class="chevron">⌄</span>
+        </button>
+        <div id="website" class="submenu">
+          <button class="sub" data-page="photos"><span>Portfolio / Photos</span></button>
+          <button class="sub" data-page="banners"><span>Home Banner</span></button>
+          <button class="sub" data-page="teasers"><span>Teaser</span></button>
+          <button class="sub" data-page="packages"><span>Packages</span></button>
+          <button class="sub" data-page="settings"><span>Website Settings</span></button>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <span class="live-dot"></span>
+        <div><b>Supabase Connected</b><small>Secure workspace</small></div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="topbar-menu" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+          <div class="topbar-welcome">
+            <div class="welcome-line"><span class="welcome-wave">👋</span><strong id="topbarGreeting">Welcome,
+                Admin!</strong></div>
+            <small id="topbarSubtext">Have a great day ahead.</small>
+            <span class="eyebrow topbar-page" id="topbarPage">SHREE STUDIO / ADMIN</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="open-website-btn" type="button" onclick="openPublicWebsite()"><span>◉</span> Open Website
+            <b>↗</b></button>
+          <div class="topbar-date" id="topbarDate">📅 <span>Today</span></div>
+          <button id="globalSearchBtn" class="topbar-icon" type="button" title="Global Search" aria-label="Global Search">⌕</button>
+         <button id="notificationBtn" class="topbar-icon notification-trigger" type="button" title="Notifications" aria-label="Notifications"><span aria-hidden="true">♧</span><i class="notification-count" aria-hidden="true"></i></button>
+          <button id="activityLogBtn" class="topbar-icon" type="button" title="Activity Log" aria-label="Activity Log">◷</button>
+          <div class="profile">
+            <span class="online-dot"></span>
+            <span class="admin-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="3.2" />
+                <path d="M5.5 20c.7-3.8 3-5.7 6.5-5.7s5.8 1.9 6.5 5.7" />
+              </svg>
+            </span>
+            <span class="admin-identity"><strong id="adminName">Administration</strong><small
+                id="adminEmail">Administrator</small></span>
+            <button id="logoutBtn" class="icon" title="Sign out" aria-label="Sign out"> ⏻ </button>
+          </div>
+        </div>
+      </header>
+      <section id="content" class="content"></section>
+    </main>
+  </div>
+  <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+  <div id="modal" class="modal hidden" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-box"><button id="closeModal" class="modal-close"> </button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js?v=20261229-audit1"></script>
+  <script src="js/core/app.js?v=20261229-audit1"></script>
+  <script src="js/dashboard/dashboard.js?v=20261229-audit1"></script>
+  <script src="js/reports/reports.js?v=20261229-audit1"></script>
+  <script src="js/billing/studio-bill.js?v=20261229-audit1"></script>
+  <script src="js/masters/masters.js?v=20261229-audit1"></script>
+  <script src="js/billing/daily-collection.js?v=20261229-audit1"></script>
+  <script src="js/billing/receipt.js?v=20261229-audit1"></script>
+  <script src="js/website/photos.js?v=20261229-audit1"></script>
+  <script src="js/billing/invoice.js?v=20261229-audit1"></script>
+  <script src="js/billing/quotation.js?v=20261229-audit1"></script>
+  <script src="js/website/cms.js?v=20261229-audit1"></script>
+  <script src="js/core/whatsapp.js?v=20261229-audit1"></script>
+  <script src="js/shoot-management.js?v=20261229-audit1"></script>
+  <script src="js/core/workspace-tools.js?v=20261229-audit1"></script>
+  <script src="js/core/bootstrap.js?v=20261229-audit1"></script>
+</body>
+
+</html>
